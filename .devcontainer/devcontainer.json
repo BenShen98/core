@@ -4,10 +4,11 @@
     "dockerfile": "../Dockerfile.dev",
     "context": ".."
   },
-  "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder} && script/setup",
+  "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder} && script/setup && (grep -qF 'alias cxv=' /home/vscode/.zshrc || echo 'alias cxv=\"codex --dangerously-bypass-approvals-and-sandbox\"' >> /home/vscode/.zshrc)",
   "postStartCommand": "script/bootstrap",
   "containerEnv": {
-    "PYTHONASYNCIODEBUG": "1"
+    "PYTHONASYNCIODEBUG": "1",
+    "HA_TOKEN": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiI1YTNiNDk0OThkZjY0NGU0YjBhZjYzZGMwNWFlMWIyNyIsImlhdCI6MTc3NTY3ODkwMywiZXhwIjoyMDkxMDM4OTAzfQ.-nydAUb-hNvTnMkJ1O4Cyl_GmmSXzMwJwX9meyZQAsE"
   },
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {}
@@ -31,6 +32,21 @@
         "GitHub.vscode-pull-request-github",
         "GitHub.copilot"
       ],
+      "mcp": {
+        "servers": {
+          "playwright": {
+            "command": "/usr/local/bin/playwright-mcp",
+            "args": [
+              "--storage-state",
+              "/workspaces/ha_segment_state_prediction/playwright/.ha_storage_state.json",
+              "--block-service-workers"
+            ],
+            "env": {
+              "PLAYWRIGHT_BROWSERS_PATH": "/opt/ms-playwright"
+            }
+          }
+        }
+      },
       // Please keep this file in sync with settings in home-assistant/.vscode/settings.default.jsonc
       "settings": {
         "python.experiments.optOutFrom": ["pythonTestAdapter"],
